@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react';
 import { ExternalLink, FileText, Calendar, Users, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 const Publications = () => {
-  const publications = [
+  const fallbackPublications = [
     {
       title: "A Clinically-Aligned Multi-Family Explainable AI Framework for Diabetic Retinopathy Detection on Fundus Images",
       authors: "Muhammad Ibrahim Qasmi, Aqib Rehman Pirzada, Saira Akram Mughal",
@@ -56,6 +57,12 @@ const Publications = () => {
       link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7343678",
     },
   ];
+  const [publications, setPublications] = useState(fallbackPublications);
+  useEffect(() => {
+    fetch('/api/content').then((response) => response.json()).then((content) => {
+      if (Array.isArray(content.publications) && content.publications.length) setPublications(content.publications);
+    }).catch(() => undefined);
+  }, []);
 
   return (
     <section id="publications" className="py-16 px-4 sm:px-6 lg:px-8 bg-card/30">

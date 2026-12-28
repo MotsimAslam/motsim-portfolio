@@ -1,9 +1,10 @@
+import { useEffect, useState } from 'react';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 const Experience = () => {
-  const experiences = [
+  const fallbackExperiences = [
     {
       title: "Data Scientist",
       company: "BluWhale",
@@ -68,6 +69,12 @@ const Experience = () => {
       skills: ["Python", "Machine Learning", "Healthcare Analytics", "Data Pipeline", "SQL"]
     }
   ];
+  const [experiences, setExperiences] = useState(fallbackExperiences);
+  useEffect(() => {
+    fetch('/api/content').then((response) => response.json()).then((content) => {
+      if (Array.isArray(content.experiences) && content.experiences.length) setExperiences(content.experiences);
+    }).catch(() => undefined);
+  }, []);
 
   return (
     <section id="experience" className="section-padding">
