@@ -103,8 +103,25 @@ counters.forEach((counter) => counterObserver.observe(counter));
 try {
   const saved = JSON.parse(localStorage.getItem('motsim-portfolio-content') || '{}');
   const apply = (selector, value, html = false) => { const node = document.querySelector(selector); if (node && value) html ? node.innerHTML = value : node.textContent = value; };
+  const applyAll = (selector, value, html = false) => document.querySelectorAll(selector).forEach((node) => { if (value) html ? node.innerHTML = value : node.textContent = value; });
+  const setImage = (selector, value) => { if (value) document.querySelectorAll(selector).forEach((node) => { if (node.tagName === 'IMG') node.src = value; else node.style.backgroundImage = `url("${value}")`; }); };
   apply('#hero-title', saved.heroTitle, true); apply('#hero-lede', saved.heroLede); apply('#about-title', saved.aboutTitle); apply('#about-copy', saved.aboutCopy); apply('#contact-title', saved.contactTitle, true);
+  setImage('.hero-media img', saved.heroImage); setImage('.research-image img', saved.researchImage);
+  [0,1].forEach((i) => { const card = document.querySelectorAll('.achievement-feature')[i]; if (!card) return; apply(`.achievement-feature:nth-child(${i + 1}) h3`, saved[`achievement${i}Title`]); apply(`.achievement-feature:nth-child(${i + 1}) p`, saved[`achievement${i}Desc`]); setImage(`.achievement-feature:nth-child(${i + 1}) .achievement-art`, saved[`achievement${i}Image`]); });
+  document.querySelectorAll('.recognition-card').forEach((card, i) => { apply(`.recognition-card:nth-child(${i + 1}) h3`, saved[`recognition${i}Title`]); apply(`.recognition-card:nth-child(${i + 1}) p`, saved[`recognition${i}Desc`]); });
+  document.querySelectorAll('.project-card').forEach((card, i) => { apply(`.project-card:nth-child(${i + 1}) h3`, saved[`project${i}Title`]); apply(`.project-card:nth-child(${i + 1}) p`, saved[`project${i}Desc`]); setImage(`.project-card:nth-child(${i + 1}) .project-art`, saved[`project${i}Image`]); });
+  document.querySelectorAll('.gallery-card').forEach((card, i) => { apply(`.gallery-card:nth-child(${i + 1}) h3`, saved[`gallery${i}Title`]); apply(`.gallery-card:nth-child(${i + 1}) p`, saved[`gallery${i}Desc`]); });
+  document.querySelectorAll('.paper').forEach((paper, i) => { apply(`.paper:nth-child(${i + 1}) h3`, saved[`paper${i}Title`]); apply(`.paper:nth-child(${i + 1}) p`, saved[`paper${i}Desc`]); });
+  document.querySelectorAll('.timeline-item').forEach((item, i) => { apply(`.timeline-item:nth-child(${i + 1}) h3`, saved[`experience${i}Title`]); apply(`.timeline-item:nth-child(${i + 1}) p`, saved[`experience${i}Desc`]); apply(`.timeline-item:nth-child(${i + 1}) .timeline-date`, saved[`experience${i}Date`]); });
+  document.querySelectorAll('.skill-groups > div').forEach((group, i) => { apply(`.skill-groups > div:nth-child(${i + 1}) span`, saved[`skill${i}Title`]); apply(`.skill-groups > div:nth-child(${i + 1}) p`, saved[`skill${i}List`]); });
+  document.querySelectorAll('.info-card').forEach((card, i) => { apply(`.info-card:nth-child(${i + 1}) h3`, saved[`mentorship${i}Title`]); apply(`.info-card:nth-child(${i + 1}) p`, saved[`mentorship${i}Desc`]); });
+  document.querySelectorAll('.impact-card > div').forEach((metric, i) => { apply(`.impact-card > div:nth-child(${i + 1}) strong`, saved[`impact${i}`]); apply(`.impact-card > div:nth-child(${i + 1}) span`, saved[`impact${i}Label`]); });
+  document.querySelectorAll('.publication-card').forEach((card, i) => apply(`.publication-card:nth-child(${i + 1}) h3`, saved[`publication${i}Title`], true));
+  document.querySelectorAll('.article-card').forEach((card, i) => apply(`.article-card:nth-child(${i + 1}) h3`, saved[`article${i}Title`]));
+  apply('.education-card h3', saved.educationTitle); apply('.education-card p', saved.educationDesc); apply('.testimonial-card blockquote', saved.testimonialText); apply('.testimonial-card strong', saved.testimonialAuthor);
   if (saved.email) { const contact = document.querySelector('#contact-email'); if (contact) contact.href = `mailto:${saved.email}`; }
+  const socialMap = {github:saved.github, linkedin:saved.linkedin, kaggle:saved.kaggle, medium:saved.medium};
+  document.querySelectorAll('.social-rail a, .contact-links a').forEach((link) => { const key = Object.keys(socialMap).find((name) => link.textContent.toLowerCase().includes(name.slice(0,2))); if (key && socialMap[key]) link.href = socialMap[key]; });
 } catch (error) { console.warn('Portfolio draft could not be loaded.', error); }
 
 document.querySelectorAll('.filter-chip').forEach((chip) => chip.addEventListener('click', () => {
