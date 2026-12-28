@@ -57,62 +57,61 @@ const Projects = () => {
   const projects = [
     // First 7 projects (WINNER PROJECTS)
     {
-      title: "PeriodCare",
-      domain: "Healthcare & Wellness",
+      title: "AI-Powered Cardiovascular Disease Diagnosis",
+      domain: "Medical AI",
       platform: "LabLab.ai",
-      achievement: "🥇 #1 Winner",
-      event: "Replit & Cursor Hackathon",
-      description: "Women's health platform for menstrual cycle tracking with AI-powered insights and personalized recommendations",
-      techStack: ["React", "Node.js", "MongoDB", "AI/ML", "Health Analytics"],
+      achievement: "Fall in Love with DeepSeek",
+      event: "International Hackathon",
+      description: "CardioCare analyzes PDF medical reports and health metrics to support early cardiovascular disease detection with personalized recommendations.",
+      techStack: ["Python", "Streamlit", "PyPDF2", "DeepSeek API"],
       links: {
-        github: "https://github.com/muhammadibrahim313/PeriodCare",
-        demo: "https://period-care.netlify.app/"
+        demo: "https://lablab.ai/event/fall-in-love-with-deepseek/kalam-tech/ai-powered-cardiovascular-disease-diagnosis",
+        submission: "https://lablab.ai/u/@motsim_aslam648/cm8hcs6x5004j43tvdq981eza"
       },
       image: periodcareImg,
       isGoldWinner: true
     },
     {
-      title: "Dr. Well",
-      domain: "Healthcare & Wellness",
-      platform: "Onsite",
-      achievement: "🥇 1st Place",
-      event: "Jet Park Henders Hackathon",
-      description: "AI-powered health dashboard built with Streamlit. Track vital health metrics, schedule appointments, and get personalized advice",
-      techStack: ["Python", "Streamlit", "AI/ML", "Healthcare APIs"],
+      title: "AfriLearn AI Tutoring Platform",
+      domain: "Education & Accessibility",
+      platform: "LabLab.ai",
+      achievement: "AI for Connectivity Hackathon II",
+      event: "Building Resilient Networks",
+      description: "A multilingual tutoring platform for African schools with localized lessons, text-to-speech, mentorship workflows, career guidance, and offline AI support.",
+      techStack: ["Python", "Streamlit", "Transformers", "ElevenLabs", "Stability AI"],
       links: {
-        github: "https://github.com/muhammadibrahim313/dr_well",
-        demo: "https://drwell.streamlit.app/"
+        demo: "https://lablab.ai/event/ai-for-connectivity-hackathon-building-resilient-networks/aionmars/afrilearn-ai-tutoring-platform",
+        submission: "https://lablab.ai/u/@motsim_aslam648/cm88tkizm002m135syoekqhzs"
       },
       image: drWellImg,
       isGoldWinner: true
     },
     {
-      title: "Global Buyer Scout",
-      domain: "E-commerce",
-      platform: "Onsite",
-      achievement: "🥉 Runner Up",
-      event: "FAST University",
-      description: "Global e-commerce buyer discovery platform connecting businesses with international buyers using AI",
-      techStack: ["Python", "E-commerce APIs", "React", "AI"],
+      title: "CrisisGPT - Conduct or RAISE Track",
+      domain: "Emergency Response AI",
+      platform: "LabLab.ai",
+      achievement: "Team Lead / Solo Developer",
+      event: "Raise Your Hack Hackathon",
+      description: "An emergency response assistant for multilingual incident reporting, AI triage, real-time map visualization, and actionable responder summaries.",
+      techStack: ["Python", "Streamlit", "Groq API", "LLaMA 3.1"],
       links: {
-        github: "https://github.com/muhammadibrahim313/Global_Buyer_Scout",
-        demo: "https://github.com/muhammadibrahim313/Global_Buyer_Scout"
+        demo: "https://lablab.ai/event/raise-your-hack/kalam-tech/crisisgpt-conduct-or-raise-track",
+        submission: "https://lablab.ai/u/@motsim_aslam648/cmcvymnm400k1ai0su37wq957"
       },
       image: globalBuyerScoutImg,
       isSilverWinner: true
     },
     {
-      title: "Humans to Mars",
-      domain: "Space & Exploration",
+      title: "ShopGPT",
+      domain: "Commerce & Recommendation AI",
       platform: "LabLab.ai",
-      achievement: "🥈 #2 Winner",
-      event: "AIstronauts: Space Agents",
-      description: "Mars exploration project addressing space colonization challenges using AI agents and space technology",
-      techStack: ["Python", "Space Tech", "Streamlit", "AI Agents"],
+      achievement: "Co-Creating with GPT-5",
+      event: "International Hackathon",
+      description: "An AI shopping assistant using GPT-5 and Google Shopping integration to recommend products based on budget, ratings, and user context.",
+      techStack: ["Python", "Streamlit", "GPT-5", "SerpAPI"],
       links: {
-        github: "https://github.com/muhammadibrahim313/Humans-to-Mars",
-        demo: "https://marsapp.streamlit.app/",
-        submission: "https://lablab.ai/event/aistronauts-space-agents-on-a-mission/default/humans-to-mars"
+        demo: "https://lablab.ai/event/co-creating-with-gpt-5/byteforge/shopgpt",
+        submission: "https://lablab.ai/u/@motsim_aslam648/cmf2u941s001d9z0s76duh0c7"
       },
       image: humansToMarsImg,
       isSilverWinner: true
@@ -588,7 +587,7 @@ const Projects = () => {
                 asChild
                 className="bg-primary hover:bg-primary/90 shadow-[0_0_20px_rgba(0,206,209,0.3)]"
               >
-                <a href="https://github.com/muhammadibrahim313" target="_blank" rel="noopener noreferrer">
+                  <a href="https://github.com/MotsimAslam" target="_blank" rel="noopener noreferrer">
                   <Github className="h-4 w-4 mr-2" />
                   View All on GitHub
                 </a>
