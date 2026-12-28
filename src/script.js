@@ -98,3 +98,15 @@ const counterObserver = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: .7 });
 counters.forEach((counter) => counterObserver.observe(counter));
+
+// Lightweight admin bridge. The static demo can be edited from admin.html without a backend.
+try {
+  const saved = JSON.parse(localStorage.getItem('motsim-portfolio-content') || '{}');
+  const apply = (selector, value, html = false) => { const node = document.querySelector(selector); if (node && value) html ? node.innerHTML = value : node.textContent = value; };
+  apply('#hero-title', saved.heroTitle, true); apply('#hero-lede', saved.heroLede); apply('#about-title', saved.aboutTitle); apply('#about-copy', saved.aboutCopy); apply('#contact-title', saved.contactTitle, true);
+  if (saved.email) { const contact = document.querySelector('#contact-email'); if (contact) contact.href = `mailto:${saved.email}`; }
+} catch (error) { console.warn('Portfolio draft could not be loaded.', error); }
+
+document.querySelectorAll('.filter-chip').forEach((chip) => chip.addEventListener('click', () => {
+  document.querySelectorAll('.filter-chip').forEach((item) => item.classList.remove('active')); chip.classList.add('active');
+}));
