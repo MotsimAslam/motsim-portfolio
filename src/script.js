@@ -1,5 +1,6 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealItems = document.querySelectorAll('.project-card, .timeline-item, .paper, .research-feature, .about-card');
+const enhancedRevealItems = document.querySelectorAll('.recognition-card, .skill-groups > div, .contact-card, .marquee-band');
 
 if (!reducedMotion) {
   const observer = new IntersectionObserver((entries) => {
@@ -9,6 +10,7 @@ if (!reducedMotion) {
   revealStyle.textContent = '.project-card,.timeline-item,.paper,.research-feature,.about-card{transition:opacity .6s ease,transform .6s ease}.project-card:not(.is-visible),.timeline-item:not(.is-visible),.paper:not(.is-visible),.research-feature:not(.is-visible),.about-card:not(.is-visible){opacity:0;transform:translateY(18px)}.is-visible{opacity:1!important;transform:translateY(0)!important}';
   document.head.appendChild(revealStyle);
   revealItems.forEach((el) => observer.observe(el));
+  enhancedRevealItems.forEach((el) => { el.classList.add('reveal-soft'); observer.observe(el); });
 }
 
 const canvas = document.querySelector('#ambient-canvas');
@@ -51,3 +53,48 @@ window.addEventListener('scroll', () => {
   document.querySelector('.scroll-progress').style.width = `${(window.scrollY / max) * 100}%`;
   const hero = document.querySelector('.hero-media'); if (hero && !reducedMotion) hero.style.setProperty('--parallax', `${Math.min(window.scrollY * .08, 45)}px`);
 }, { passive: true });
+
+// Section-aware navigation gives the long portfolio the same guided feel as a research profile.
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const observedSections = [...document.querySelectorAll('main > section[id], main#top')];
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const current = entry.target.id || 'top';
+    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+  });
+}, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+observedSections.forEach((section) => sectionObserver.observe(section));
+
+// Gentle magnetic response on primary actions.
+document.querySelectorAll('.magnetic').forEach((element) => {
+  element.addEventListener('pointermove', (event) => {
+    if (reducedMotion) return;
+    const box = element.getBoundingClientRect();
+    const x = (event.clientX - box.left - box.width / 2) * .12;
+    const y = (event.clientY - box.top - box.height / 2) * .18;
+    element.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  element.addEventListener('pointerleave', () => { element.style.transform = ''; });
+});
+
+// Count-up stats when they enter the viewport.
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting || reducedMotion) return;
+    const node = entry.target;
+    const target = Number(node.dataset.count);
+    const decimal = String(target).includes('.') ? 2 : 0;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / 900, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      node.textContent = (target * eased).toFixed(decimal);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    observer.unobserve(node);
+  });
+}, { threshold: .7 });
+counters.forEach((counter) => counterObserver.observe(counter));

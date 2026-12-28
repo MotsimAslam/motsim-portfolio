@@ -5,3 +5,7 @@
 .project-card{transform-style:preserve-3d}
 @media(max-width:800px){.cursor-orb{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor-orb,#ambient-canvas{display:none}}
+.reveal-soft{transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+.reveal-soft:not(.is-visible){opacity:0;transform:translateY(22px)}
+.recognition-card:nth-child(2),.skill-groups>div:nth-child(2){transition-delay:.08s}.recognition-card:nth-child(3),.skill-groups>div:nth-child(3){transition-delay:.16s}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.reveal-soft{transition:none;opacity:1;transform:none}}
